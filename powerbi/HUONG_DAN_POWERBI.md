@@ -68,7 +68,8 @@ Giải thích ngắn:
    - **Màu có điều kiện:** Format → Bars → Colors → fx → Rules theo `lift` (Sum): ≥ 1.25 màu cam, còn lại xám. Ý nghĩa: chỉ tô nổi nhóm rủi ro hơn trung bình từ 25% trở lên.
 4. **Filter cho visual: `n` ≥ 1000.** Lý do: nhóm "Maternity leave" chỉ có 5 người, tỷ lệ 40% là nhiễu, không phải tín hiệu. Đây là điểm cộng khi phỏng vấn: m biết loại nhóm quá nhỏ.
 5. **Table:** segment, n, pct_portfolio, Default rate (weighted), lift, Share of defaults.
-6. **Tiêu đề trang** viết thành kết luận, không chỉ tên chủ đề. Ví dụ: "Điểm tín dụng ngoài thấp, từng bị từ chối nhiều lần và vay vượt giá hàng là 3 tín hiệu rủi ro rõ nhất".
+6. **Scatter chart "Rủi ro × quy mô"** (đặt bên phải, chiếm khoảng 1/3 trang): X = `pct_portfolio` (Sum), Y = `Default rate (weighted)`, Values/Details = `segment`, Legend = `dimension`. Thêm filter `n` ≥ 1000. Analytics pane: constant line Y = 0.0807 (trung bình) và X = 10 (nhóm chiếm 10% danh mục). Góc trên phải là nhóm **vừa rủi ro cao vừa đủ lớn**, siết ở đó mới có tác dụng lên toàn danh mục. Lưu ý: muốn scatter luôn hiện mọi cách chia, vào **Format → Edit interactions**, chọn slicer `dimension` và tắt tương tác với scatter (biểu tượng ⊘), để slicer chỉ lọc bar chart và table. Tô nổi phân khúc đang chọn là phần nâng cao, mockup làm được nhưng Power BI cần thêm measure màu, không bắt buộc.
+7. **Tiêu đề trang** viết thành kết luận, không chỉ tên chủ đề. Ví dụ: "Điểm tín dụng ngoài thấp, từng bị từ chối nhiều lần và vay vượt giá hàng là 3 tín hiệu rủi ro rõ nhất".
 
 ### Tự kiểm tra
 - Chọn `External score 2` → nhóm `1. <0.2` phải ra **18,8%**, lift 2,33.
