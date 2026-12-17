@@ -171,7 +171,21 @@ Giải thích ngắn:
 2. **5 thẻ KPI:** Approval rate, Bad rate approved, Defaults avoided %, Goods rejected per default avoided, Loss avoided.
 3. **Line chart đánh đổi** từ `cutoff_scenarios.csv`: X = `reject_lowest_%`, Y = `defaults_avoided_%`. Thêm `reject_lowest_%` làm đường thứ 2 = **"từ chối ngẫu nhiên"**. Khoảng cách giữa 2 đường là giá trị scorecard mang lại: cắt 10% ngẫu nhiên chỉ chặn được 10% ca xấu, cắt 10% theo điểm chặn được 31%.
 4. **Table** toàn bộ `cutoff_scenarios.csv`, tô đậm dòng 10% (phương án B).
-5. Text box kết luận + giới hạn: "Phương án B (từ chối 10% điểm thấp nhất, cutoff 531): tỷ lệ vỡ nợ của khoản được duyệt giảm từ 8,1% xuống 6,1%, tránh 31% ca vỡ nợ. Ước tính trên khách đã được duyệt, cần thử nghiệm trên một phần nhỏ hồ sơ mới trước khi áp dụng."
+6. **Chân dung nhóm bị từ chối** (dưới bảng phương án): clustered bar so sánh nhóm bị từ chối với nhóm được duyệt ở cutoff đang chọn.
+```DAX
+Median age rejected =
+    VAR c = [Cutoff Value]
+    RETURN CALCULATE ( MEDIAN ( scored_test_set[age_years] ), scored_test_set[score] < c )
+Median age approved =
+    VAR c = [Cutoff Value]
+    RETURN CALCULATE ( MEDIAN ( scored_test_set[age_years] ), scored_test_set[score] >= c )
+% refused 2+ rejected =
+    VAR c = [Cutoff Value]
+    RETURN DIVIDE ( CALCULATE ( [Applicants], scored_test_set[score] < c, scored_test_set[prev_n_refused] >= 2 ),
+                    CALCULATE ( [Applicants], scored_test_set[score] < c ) )
+```
+   Làm tương tự cho thâm niên (`employed_years`, MEDIAN) và % trễ ≥10% kỳ trả nợ cũ (`inst_late_rate` >= 0.1). Ở cutoff 531 phải ra: tuổi 34 vs 44, thâm niên 2,7 vs 4,8 năm, từng bị từ chối ≥2 lần 35% vs 16%, trễ ≥10% kỳ 46% vs 24%. Đây là đặc điểm mô tả, không phải nguyên nhân.
+7. Text box kết luận + giới hạn: "Phương án B (từ chối 10% điểm thấp nhất, cutoff 531): tỷ lệ vỡ nợ của khoản được duyệt giảm từ 8,1% xuống 6,1%, tránh 31% ca vỡ nợ. Ước tính trên khách đã được duyệt, cần thử nghiệm trên một phần nhỏ hồ sơ mới trước khi áp dụng."
 
 ### Tự kiểm tra (không lọc gì)
 | Cutoff | Approval rate | Bad rate approved | Defaults avoided % | Goods rejected / default avoided | Loss avoided % |
