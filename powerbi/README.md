@@ -1,5 +1,7 @@
 # Power BI dashboard: build guide
 
+> Step-by-step guide in Vietnamese with explained DAX and check values: [HUONG_DAN_POWERBI.md](HUONG_DAN_POWERBI.md). The page plan there (3 pages + optional vintage appendix) supersedes the 4-page outline below.
+
 The dashboard is built in Power BI Desktop from the CSV files in this folder (all produced by the SQL and notebooks).
 
 | File | Grain | Used for |
